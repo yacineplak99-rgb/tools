@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>💰 محول العملات</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .unit-select {
+    width: 100%;
+    margin-top: 10px;
+    padding: 10px;
+    border-radius: 10px;
+    border: 2px solid var(--accent);
+    background: transparent;
+    color: var(--text);
+    font-size: 16px;
+  }
+
+  .result-box {
+    margin-top: 15px;
+    padding: 10px;
+    background: rgba(0,0,0,0.05);
+    border-radius: 10px;
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>💰 محول العملات</h1>
+  <button onclick="location.href='index.html'">🏠 رجوع</button>
+</header>
+
+<main>
+  <div class="tool-box">
+    <h3>تحويل بين العملات</h3>
+
+    <input type="number" id="amount" placeholder="أدخل المبلغ">
+
+    <select id="from" class="unit-select">
+      <option value="SAR">ريال سعودي (SAR)</option>
+      <option value="USD">دولار أمريكي (USD)</option>
+      <option value="EUR">يورو (EUR)</option>
+      <option value="KWD">دينار كويتي (KWD)</option>
+    </select>
+
+    <h3>إلى:</h3>
+    <select id="to" class="unit-select">
+      <option value="USD">دولار أمريكي (USD)</option>
+      <option value="SAR">ريال سعودي (SAR)</option>
+      <option value="EUR">يورو (EUR)</option>
+      <option value="KWD">دينار كويتي (KWD)</option>
+    </select>
+
+    <button onclick="convert()">تحويل</button>
+
+    <div class="result-box">
+      <p id="res">النتيجة ستظهر هنا</p>
+    </div>
+  </div>
+</main>
+
+<script>
+// أسعار تقريبية (مقارنة بالدولار الأمريكي)
+const rates = {
+  USD: 1,
+  SAR: 3.75,
+  EUR: 0.93,
+  KWD: 0.31
+};
+
+function convert() {
+  const amount = parseFloat(document.getElementById('amount').value);
+  const from = document.getElementById('from').value;
+  const to = document.getElementById('to').value;
+
+  if (isNaN(amount)) {
+    document.getElementById('res').textContent = "❌ الرجاء إدخال مبلغ صالح";
+    return;
+  }
+
+  // تحويل المبلغ إلى دولار أولاً ثم إلى العملة المطلوبة
+  const usdValue = amount / rates[from];
+  const result = usdValue * rates[to];
+
+  document.getElementById('res').textContent = `${amount} ${from} = ${result.toFixed(2)} ${to}`;
+}
+
+// تطبيق إعدادات المستخدم المحفوظة
+window.addEventListener('load', ()=>{
+  const accent = localStorage.getItem("accentColor") || "#0078ff";
+  const fontSize = localStorage.getItem("fontSize") || "16px";
+  const animations = localStorage.getItem("animations") || "on";
+
+  document.documentElement.style.setProperty("--accent", accent);
+  document.body.style.fontSize = fontSize;
+
+  if(animations === "off"){
+    document.querySelectorAll('*').forEach(el=>{
+      el.style.transition = "none";
+      el.style.animation = "none";
+    });
+  }
+});
+</script>
+</body>
+</html>

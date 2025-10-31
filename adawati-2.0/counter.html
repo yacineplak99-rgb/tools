@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>🔢 عدّاد كلمات</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>🔢 عدّاد كلمات</h1>
+  <button onclick="location.href='index.html'">🏠 رجوع</button>
+</header>
+
+<main>
+  <div class="tool-box">
+    <h3>أدخل النص:</h3>
+    <textarea id="text" placeholder="اكتب هنا..."></textarea>
+    <p id="count">عدد الكلمات: 0</p>
+  </div>
+</main>
+
+<script>
+document.getElementById('text').addEventListener('input',()=>{
+  const t=document.getElementById('text').value.trim();
+  const c=t? t.split(/\s+/).length:0;
+  document.getElementById('count').textContent='عدد الكلمات: '+c;
+});
+</script>
+<script>
+// تطبيق إعدادات المستخدم المحفوظة
+window.addEventListener('load', ()=>{
+  const accent = localStorage.getItem("accentColor") || "#0078ff";
+  const fontSize = localStorage.getItem("fontSize") || "16px";
+  const animations = localStorage.getItem("animations") || "on";
+
+  document.documentElement.style.setProperty("--accent", accent);
+  document.body.style.fontSize = fontSize;
+
+  if(animations === "off"){
+    document.querySelectorAll('*').forEach(el=>{
+      el.style.transition = "none";
+      el.style.animation = "none";
+    });
+  }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>⏱️ مؤقت وساعة</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>⏱️ مؤقت وساعة</h1>
+  <button onclick="location.href='index.html'">🏠 رجوع</button>
+</header>
+
+<main>
+  <div class="tool-box">
+    <h3>الساعة الحالية:</h3>
+    <p id="clock"></p>
+  </div>
+
+  <div class="tool-box">
+    <h3>المؤقت:</h3>
+    <p id="time">0 ثانية</p>
+    <button onclick="start()">ابدأ</button>
+    <button onclick="stop()">أوقف</button>
+    <button onclick="reset()">صفر</button>
+  </div>
+</main>
+
+<script>
+setInterval(()=>document.getElementById('clock').textContent=new Date().toLocaleTimeString(),1000);
+let t=0,inter;
+function start(){ if(inter) return; inter=setInterval(()=>{t++;document.getElementById('time').textContent=t+' ثانية';},1000); }
+function stop(){ clearInterval(inter); inter=null; }
+function reset(){ t=0; document.getElementById('time').textContent='0 ثانية'; }
+</script>
+<script>
+// تطبيق إعدادات المستخدم المحفوظة
+window.addEventListener('load', ()=>{
+  const accent = localStorage.getItem("accentColor") || "#0078ff";
+  const fontSize = localStorage.getItem("fontSize") || "16px";
+  const animations = localStorage.getItem("animations") || "on";
+
+  document.documentElement.style.setProperty("--accent", accent);
+  document.body.style.fontSize = fontSize;
+
+  if(animations === "off"){
+    document.querySelectorAll('*').forEach(el=>{
+      el.style.transition = "none";
+      el.style.animation = "none";
+    });
+  }
+});
+</script>
+
+</body>
+</html>

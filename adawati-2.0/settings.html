@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>⚙️ الإعدادات</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>⚙️ الإعدادات</h1>
+  <button onclick="location.href='index.html'">🏠 رجوع</button>
+</header>
+
+<main>
+  <div class="tool-box">
+    <h3>🎨 اللون الأساسي:</h3>
+    <select id="accentSelect">
+      <option value="#0078ff">أزرق</option>
+      <option value="#00c853">أخضر</option>
+      <option value="#ff5722">برتقالي</option>
+      <option value="#9c27b0">بنفسجي</option>
+    </select>
+
+    <h3>🔤 حجم الخط:</h3>
+    <select id="fontSizeSelect">
+      <option value="16px">عادي</option>
+      <option value="18px">كبير</option>
+      <option value="20px">ضخم</option>
+    </select>
+
+    <h3>✨ الحركة:</h3>
+    <label><input type="checkbox" id="animationToggle" checked> تفعيل الحركات</label>
+
+    <button onclick="saveSettings()">💾 حفظ الإعدادات</button>
+  </div>
+</main>
+
+<script>
+const accentSelect=document.getElementById("accentSelect");
+const fontSizeSelect=document.getElementById("fontSizeSelect");
+const animationToggle=document.getElementById("animationToggle");
+
+function applySettings(){
+  document.documentElement.style.setProperty("--accent", accentSelect.value);
+  document.body.style.fontSize = fontSizeSelect.value;
+}
+
+function saveSettings(){
+  localStorage.setItem("accentColor",accentSelect.value);
+  localStorage.setItem("fontSize",fontSizeSelect.value);
+  localStorage.setItem("animations",animationToggle.checked?"on":"off");
+  applySettings();
+  alert("✅ تم حفظ الإعدادات!");
+}
+
+window.onload=()=>{
+  accentSelect.value=localStorage.getItem("accentColor")||"#0078ff";
+  fontSizeSelect.value=localStorage.getItem("fontSize")||"16px";
+  animationToggle.checked=(localStorage.getItem("animations")||"on")==="on";
+  applySettings();
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>🧮 آلة حاسبة متطورة</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.calculator {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  background: var(--card-bg);
+  padding: 20px;
+  border-radius: 20px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  width: 90%;
+  max-width: 350px;
+  margin: auto;
+}
+.display {
+  grid-column: span 4;
+  background: #000;
+  color: #0f0;
+  padding: 15px;
+  font-size: 24px;
+  text-align: right;
+  border-radius: 10px;
+  overflow-x: auto;
+}
+.calc-btn {
+  padding: 15px;
+  font-size: 18px;
+  border: none;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  transition: 0.2s;
+  cursor: pointer;
+}
+.calc-btn:hover { background: #005ecc; }
+.calc-btn.op { background: #333; color: #fff; }
+.calc-btn.eq { background: #00c853; color: #fff; }
+.calc-btn.clear { background: #e53935; color: #fff; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🧮 آلة حاسبة متطورة</h1>
+  <button onclick="location.href='index.html'">🏠 رجوع</button>
+</header>
+
+<main>
+  <div class="calculator">
+    <div id="display" class="display">0</div>
+    <button class="calc-btn clear" onclick="clearDisplay()">C</button>
+    <button class="calc-btn op" onclick="appendOperator('/')">÷</button>
+    <button class="calc-btn op" onclick="appendOperator('*')">×</button>
+    <button class="calc-btn op" onclick="appendOperator('-')">−</button>
+
+    <button class="calc-btn" onclick="appendNumber('7')">7</button>
+    <button class="calc-btn" onclick="appendNumber('8')">8</button>
+    <button class="calc-btn" onclick="appendNumber('9')">9</button>
+    <button class="calc-btn op" onclick="appendOperator('+')">+</button>
+
+    <button class="calc-btn" onclick="appendNumber('4')">4</button>
+    <button class="calc-btn" onclick="appendNumber('5')">5</button>
+    <button class="calc-btn" onclick="appendNumber('6')">6</button>
+    <button class="calc-btn" onclick="appendOperator('%')">%</button>
+
+    <button class="calc-btn" onclick="appendNumber('1')">1</button>
+    <button class="calc-btn" onclick="appendNumber('2')">2</button>
+    <button class="calc-btn" onclick="appendNumber('3')">3</button>
+    <button class="calc-btn eq" onclick="calculate()">=</button>
+
+    <button class="calc-btn" onclick="appendNumber('0')">0</button>
+    <button class="calc-btn" onclick="appendNumber('.')">.</button>
+  </div>
+</main>
+
+<script>
+let display = document.getElementById('display');
+let current = '';
+
+function appendNumber(num) {
+  if (current === '0') current = '';
+  current += num;
+  display.textContent = current;
+}
+
+function appendOperator(op) {
+  if (current === '') return;
+  current += op;
+  display.textContent = current;
+}
+
+function clearDisplay() {
+  current = '';
+  display.textContent = '0';
+}
+
+function calculate() {
+  try {
+    current = eval(current).toString();
+    display.textContent = current;
+  } catch {
+    display.textContent = 'خطأ';
+    current = '';
+  }
+}
+</script>
+</body>
+</html>

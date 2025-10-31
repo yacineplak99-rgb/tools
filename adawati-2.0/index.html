@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>🧰 أدواتي اليومية 2.0</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    main {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 35px;
+      max-width: 1000px;
+      margin: 60px auto;
+      padding: 20px;
+    }
+    .category-card {
+      background: var(--card-bg);
+      color: var(--text);
+      border-radius: 18px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      padding: 40px 25px;
+      text-align: center;
+      transition: 0.3s;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+    .category-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+    }
+    .category-card h2 { margin: 10px 0; font-size: 22px; }
+    .category-card p { font-size: 15px; color: #888; }
+    .category-card::after {
+      content: "";
+      position: absolute;
+      width: 120%;
+      height: 120%;
+      top: -10%;
+      left: -10%;
+      background: radial-gradient(circle at center, rgba(0,120,255,0.2), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .category-card:hover::after { opacity: 1; }
+    footer { margin-top: 40px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🧰 أدواتي اليومية 2.0</h1>
+    <div class="header-buttons">
+      <button id="themeToggle">🌙</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="category-card" onclick="location.href='password.html'">
+      <h2>🔐 مولد كلمات مرور</h2>
+      <p>أنشئ كلمات مرور قوية وآمنة.</p>
+    </div>
+
+    <div class="category-card" onclick="location.href='counter.html'">
+      <h2>🔢 عدّاد كلمات</h2>
+      <p>عدّ الكلمات والنصوص بسهولة.</p>
+    </div>
+
+    <div class="category-card" onclick="location.href='convert.html'">
+      <h2>📏 محوّل وحدات</h2>
+      <p>حوّل الطول أو الوزن بسرعة.</p>
+    </div>
+
+    <div class="category-card" onclick="location.href='calculator.html'">
+      <h2>🧮 آلة حاسبة</h2>
+      <p>إجراء عمليات حسابية فورية.</p>
+    </div>
+
+    <div class="category-card" onclick="location.href='timer.html'">
+      <h2>⏱️ مؤقت وساعة</h2>
+      <p>راقب الوقت وابدأ المؤقت.</p>
+    </div>
+
+    <div class="category-card" onclick="location.href='currency.html'">
+      <h2>💰 محوّل عملات</h2>
+      <p>تحويل بين الدولار والريال.</p>
+    </div>
+
+    <div class="category-card" onclick="location.href='settings.html'">
+      <h2>⚙️ إعدادات</h2>
+      <p>تخصيص المظهر وإدارة الموقع.</p>
+    </div>
+
+    <div class="category-card" onclick="location.href='about.html'">
+      <h2>ℹ️ حول الموقع</h2>
+      <p>تعرف على فكرة أدواتي اليومية.</p>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 أدواتي اليومية | تصميم حديث ❤️</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

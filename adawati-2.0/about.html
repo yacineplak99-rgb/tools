@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>ℹ️ حول الموقع</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>ℹ️ حول أدواتي اليومية</h1>
+  <button onclick="location.href='index.html'">🏠 رجوع</button>
+</header>
+
+<main>
+  <div class="tool-box">
+    <h3>💡 فكرة الموقع</h3>
+    <p>
+      <strong>أدواتي اليومية</strong> هو موقع بسيط يجمع مجموعة من الأدوات المفيدة مثل:
+      مولد كلمات المرور، محول الوحدات، محول العملات، المؤقت، والعداد.
+    </p>
+    <p>
+      الهدف من الموقع هو تسهيل المهام اليومية للمستخدمين من خلال واجهات بسيطة وسريعة تعمل على جميع الأجهزة.
+    </p>
+
+    <h3>🤖 من يقف وراء التطوير؟</h3>
+    <p>
+      تم بناء وتطوير هذا الموقع بالتعاون مع نموذج الذكاء الاصطناعي
+      <strong>ChatGPT (من OpenAI)</strong> الذي ساعد في كتابة الأكواد، تصميم الواجهات، وتنسيق الصفحات.
+    </p>
+    <p>
+      أما التنفيذ والإشراف والتطوير النهائي فتم على يد <strong>المطوّر</strong> 👨‍💻
+      الذي استخدم خبرته في تحويل الأفكار إلى تجربة تفاعلية أنيقة.
+    </p>
+
+    <h3>🚀 التقنية المستخدمة</h3>
+    <ul style="text-align:right; direction:rtl; line-height:1.8;">
+      <li>HTML – لبناء الهيكل العام للصفحات</li>
+      <li>CSS – لتصميم الواجهة وتنسيق الألوان والعناصر</li>
+      <li>JavaScript – لجعل الأدوات تفاعلية وسريعة</li>
+      <li>localStorage – لحفظ إعدادات المستخدم مثل اللون والخط</li>
+    </ul>
+
+    <h3>💬 رسالة</h3>
+    <p>
+      هذا المشروع مثال على كيف يمكن التعاون بين الإنسان والذكاء الاصطناعي لإنتاج أفكار وأدوات عملية.
+      الذكاء الاصطناعي لا يستبدل المبدعين، بل يساعدهم على تحويل أفكارهم إلى واقع أسرع وأجمل. ✨
+    </p>
+
+    <p style="margin-top:25px; font-weight:600; color:var(--accent);">
+      تمّ تطويره بمساعدة ChatGPT 💬  
+      وتحت إشرافك أنت 💻 المطوّر والمبدع الحقيقي.
+    </p>
+  </div>
+</main>
+
+<script>
+// تطبيق إعدادات المستخدم المحفوظة
+window.addEventListener('load', ()=>{
+  const accent = localStorage.getItem("accentColor") || "#0078ff";
+  const fontSize = localStorage.getItem("fontSize") || "16px";
+  const animations = localStorage.getItem("animations") || "on";
+
+  document.documentElement.style.setProperty("--accent", accent);
+  document.body.style.fontSize = fontSize;
+
+  if(animations === "off"){
+    document.querySelectorAll('*').forEach(el=>{
+      el.style.transition = "none";
+      el.style.animation = "none";
+    });
+  }
+});
+</script>
+</body>
+</html>
